@@ -24,6 +24,10 @@ gen/
 
 # Generated images (non-essential)
 vibe_images/
+tauri-app-screenshot.png
+
+# Qoder
+.qoder/
 
 # Environment
 .env
