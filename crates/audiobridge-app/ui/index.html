@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AudioBridge</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>AudioBridge</h1>
+      <p class="subtitle">Cross-platform audio forwarding</p>
+    </header>
+
+    <section id="mode-select" class="card">
+      <h2>Select Mode</h2>
+      <div class="mode-buttons">
+        <button id="btn-server" class="mode-btn">
+          <span class="mode-icon">&#9654;</span>
+          <span class="mode-label">Server</span>
+          <span class="mode-desc">macOS — receives mic &amp; sends system audio</span>
+        </button>
+        <button id="btn-client" class="mode-btn">
+          <span class="mode-icon">&#9679;</span>
+          <span class="mode-label">Client</span>
+          <span class="mode-desc">Windows — sends mic &amp; receives system audio</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="server-config" class="card hidden">
+      <h2>Server Configuration</h2>
+      <div class="field">
+        <label for="server-listen-addr">Listen Address</label>
+        <input id="server-listen-addr" type="text" value="0.0.0.0" />
+      </div>
+      <div class="field">
+        <label for="server-tcp-port">TCP Port</label>
+        <input id="server-tcp-port" type="number" value="8080" />
+      </div>
+      <div class="field">
+        <label for="server-udp-port">UDP Port Base</label>
+        <input id="server-udp-port" type="number" value="9000" />
+      </div>
+      <div class="field">
+        <label for="virtual-mic">Virtual Mic Device</label>
+        <input id="virtual-mic" type="text" value="BlackHole 2ch" />
+      </div>
+      <button id="btn-start-server" class="action-btn">Start Server</button>
+      <button id="btn-stop-server" class="action-btn danger hidden">Stop Server</button>
+      <div id="server-status" class="status"></div>
+    </section>
+
+    <section id="client-config" class="card hidden">
+      <h2>Client Configuration</h2>
+      <div class="field">
+        <label for="client-server-addr">Server Address</label>
+        <input id="client-server-addr" type="text" value="192.168.1.50" />
+      </div>
+      <div class="field">
+        <label for="client-tcp-port">TCP Port</label>
+        <input id="client-tcp-port" type="number" value="8080" />
+      </div>
+      <div class="field">
+        <label for="mic-device">Microphone Device</label>
+        <input id="mic-device" type="text" value="default" />
+      </div>
+      <button id="btn-start-client" class="action-btn">Connect</button>
+      <button id="btn-stop-client" class="action-btn danger hidden">Disconnect</button>
+      <div id="client-status" class="status"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

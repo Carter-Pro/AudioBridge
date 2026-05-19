@@ -1,0 +1,27 @@
+{
+  "productName": "AudioBridge",
+  "version": "0.1.0",
+  "identifier": "com.audiobridge.app",
+  "build": {
+    "frontendDist": "./ui"
+  },
+  "app": {
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'"
+    },
+    "windows": [
+      {
+        "title": "AudioBridge",
+        "width": 480,
+        "height": 520,
+        "resizable": true,
+        "center": true
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": []
+  }
+}

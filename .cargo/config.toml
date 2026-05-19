@@ -1,0 +1,9 @@
+# Cross-compilation: macOS → Windows
+# Usage: cargo build -p audiobridge-app --target x86_64-pc-windows-gnu
+
+[target.x86_64-pc-windows-gnu]
+linker = "x86_64-w64-mingw32-gcc"
+runner = "wine"  # Optional: run Windows binary via Wine on macOS
+
+# Windows-specific build flags
+rustflags = ["-C", "target-feature=+crt-static"]

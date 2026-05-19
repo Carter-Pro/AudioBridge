@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/audiobridge-core",
+    "crates/audiobridge-app",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0"
+repository = "https://github.com/user/audiobridge"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["net", "sync", "macros", "rt-multi-thread", "time", "io-util"] }
+tracing = "0.1"
+anyhow = "1"
+thiserror = "2"
